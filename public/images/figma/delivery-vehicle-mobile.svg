@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="77" height="39.9" viewBox="0 0 77 39.9" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Veh&#195;&#173;culo de entrega en movimiento" clip-path="url(#clip0_0_4)">
+<g id="Group">
+<path id="Vector" d="M46.2 15.05V9.45H5.25V25.2V30.8H19.6M46.2 15.05V25.2V30.8H33.95M46.2 15.05H58.1L67.9 24.85V30.8H60.55" stroke-width="5" stroke-linejoin="round" stroke="#F7F5F0"/>
+<path id="Vector_2" d="M32.9 30.8C32.9 34.2794 30.0794 37.1 26.6 37.1C23.1206 37.1 20.3 34.2794 20.3 30.8C20.3 27.3206 23.1206 24.5 26.6 24.5C30.0794 24.5 32.9 27.3206 32.9 30.8Z" stroke-width="5" stroke-linejoin="round" stroke="#F7F5F0"/>
+<path id="Vector_3" d="M66.85 30.8C66.85 34.2794 64.0294 37.1 60.55 37.1C57.0706 37.1 54.25 34.2794 54.25 30.8C54.25 27.3206 57.0706 24.5 60.55 24.5C64.0294 24.5 66.85 27.3206 66.85 30.8Z" stroke-width="5" stroke-linejoin="round" stroke="#F7F5F0"/>
+<path id="Vector_4" d="M50.75 15.05V24.5H66.85" stroke-width="5" stroke-linejoin="round" stroke="#F7F5F0"/>
+</g>
+<path id="Vector_5" opacity="0.28" d="M8.75 13.3H40.6V24.15H8.75V13.3Z" fill="#ECAC74"/>
+<g id="Vector_6">
+<path d="M5.6 9.8H45.85Z" fill="black"/>
+<path d="M5.6 9.8H45.85" stroke-width="6" stroke="#ECAC74"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="77" height="39.9" fill="white"/>
+</clipPath>
+</defs>
+</svg>

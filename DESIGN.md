@@ -1,0 +1,3 @@
+# Visual direction
+
+Preserve the supplied reference's dark login and translucent controls, adapted to an authentic motorcycle workshop. One photograph of a charcoal and silver motorcycle provides the background. Graphite surfaces, warm amber action, warm neutral text and locally hosted Manrope typography. A desktop split composition pairs workshop copy with a compact form; narrow screens stack the heading and form. No cosmic canvas, astronaut, social login providers or passkey controls. Form labels, errors, recovery and session confirmation are Spanish. Use reusable controls in src/components/ui, visible keyboard focus and reduced-motion support.
