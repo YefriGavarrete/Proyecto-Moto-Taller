@@ -1,6 +1,6 @@
 import { CatalogPage } from '../shared/catalog-page'
-import { partConfig, buildPartCells } from './part-config'
+import { partConfig } from './part-config'
 
 export function PartsPage() {
-  return <CatalogPage module="repuestos" definition={partConfig} buildCells={buildPartCells} />
+  return <CatalogPage module="repuestos" definition={partConfig} />
 }

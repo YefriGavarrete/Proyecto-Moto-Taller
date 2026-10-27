@@ -11,7 +11,7 @@ El proyecto utiliza pnpm y conserva su archivo pnpm-lock.yaml.
 - Revisar código: pnpm lint
 - Compilar: pnpm build
 - Vista previa de producción: pnpm preview
-- Pruebas de validación y sesión: node --test tests/auth.test.ts
+- Pruebas de sesión y reglas del taller: pnpm test
 
 ## UI de demostración
 
@@ -33,6 +33,18 @@ Cada carpeta en src/features/workshop tiene una responsabilidad:
 - workshop.css: tokens y estilos de composición adaptable.
 
 Los campos siguen el canvas. Para ampliar un catálogo, modifica su configuración local; las reglas específicas permanecen en su módulo. Los comentarios del código explican las relaciones entre cliente/moto/orden y el límite entre demostración y operaciones reales.
+
+### Integridad de los datos de demostración
+
+Los formularios conservan registros tipados completos en memoria, incluidos identidad, correo, dirección, color, proveedor, mínimo, motivo y referencia. Las relaciones utilizan identificadores; los nombres repetidos se distinguen en los selectores mediante identidad, teléfono o código. La cantidad de motos de cada cliente se obtiene de los vehículos vinculados.
+
+Cada módulo mantiene sus validaciones en su archivo `*-operations.ts`. Se rechazan identidades, placas y códigos duplicados, referencias a registros inexistentes, precios inválidos y mínimos negativos. Una orden solo puede recibir una motocicleta del cliente seleccionado.
+
+Las entradas de inventario requieren cantidades enteras positivas. Los ajustes permiten sumar o restar unidades enteras, con motivo y referencia obligatorios, y nunca pueden dejar stock negativo. El movimiento y las existencias se actualizan juntos contra el estado vigente. El historial ilustrativo inicial ya está incluido en los saldos iniciales: no se vuelve a aplicar al cargar la demo. Los datos que no estaban disponibles en el boceto se mantienen vacíos o como `null`.
+
+Estas garantías son locales a la demostración. Antes de utilizar datos reales, siguen pendientes las transacciones de PostgreSQL, permisos por rol, consumo desde órdenes, cierre autorizado y reportes calculados, según `PLAN_PROYECTO.md`.
+
+Las pantallas se cargan bajo demanda; la cabecera permanece durante la carga al navegar dentro del taller. La búsqueda prepara su índice cuando cambian los registros, incluye los campos conservados y evita normalizar todas las filas en cada pulsación. Los contextos de órdenes y catálogos están separados para reducir actualizaciones ajenas a cada módulo.
 
 ## Activar el acceso real
 

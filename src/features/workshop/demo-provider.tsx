@@ -1,11 +1,23 @@
-import { useState, type ReactNode } from 'react'
-import { catalogs } from './catalog-registry'
+import { useMemo, useReducer, useState, type ReactNode } from 'react'
 import { initialOrders } from './orders/order-data'
-import { DemoContext, type CatalogState } from './shared/demo-store'
+import { CatalogContext, OrdersContext, RecordsContext } from './shared/demo-store'
+import { catalogReducer } from './shared/catalog-reducer'
+import { createInitialRecords } from './shared/initial-records'
 
 export function DemoProvider({ children }: { children: ReactNode }) {
   // La demo vive en memoria: sus formularios nunca escriben en Supabase.
-  const [records, setRecords] = useState<CatalogState>(() => Object.fromEntries(Object.entries(catalogs).map(([key, value]) => [key, value.rows])) as CatalogState)
+  const [catalog, dispatch] = useReducer(catalogReducer, undefined, () => ({
+    records: createInitialRecords(),
+    feedback: {},
+  }))
   const [orders, setOrders] = useState(initialOrders)
-  return <DemoContext.Provider value={{ records, setRecords, orders, setOrders }}>{children}</DemoContext.Provider>
+  const catalogValue = useMemo(() => ({ ...catalog, dispatch }), [catalog])
+  const ordersValue = useMemo(() => ({ orders, setOrders }), [orders])
+  return (
+    <CatalogContext.Provider value={catalogValue}>
+      <RecordsContext.Provider value={catalog.records}>
+        <OrdersContext.Provider value={ordersValue}>{children}</OrdersContext.Provider>
+      </RecordsContext.Provider>
+    </CatalogContext.Provider>
+  )
 }

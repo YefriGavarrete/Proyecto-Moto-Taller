@@ -27,7 +27,8 @@ export function PasswordInput(props: Omit<GlassInputProps, 'type' | 'trailing'>)
   const [isVisible, setIsVisible] = useState(false)
   return (
     <GlassInput {...props} type={isVisible ? 'text' : 'password'} trailing={
-      <button type="button" className="input-action" onClick={() => setIsVisible((current) => !current)} aria-label={isVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={isVisible}>
+      <button type="button" className="input-action" onClick={() => setIsVisible((current) => !current)} 
+      aria-label={isVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={isVisible}>
         {isVisible ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
       </button>
     } />

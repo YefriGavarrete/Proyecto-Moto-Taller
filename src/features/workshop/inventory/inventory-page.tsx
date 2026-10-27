@@ -1,6 +1,6 @@
 import { CatalogPage } from '../shared/catalog-page'
-import { inventoryConfig, buildInventoryCells } from './inventory-config'
+import { inventoryConfig } from './inventory-config'
 
 export function InventoryPage() {
-  return <CatalogPage module="inventario" definition={inventoryConfig} buildCells={buildInventoryCells} />
+  return <CatalogPage module="inventario" definition={inventoryConfig} />
 }
